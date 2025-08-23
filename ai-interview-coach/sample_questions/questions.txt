@@ -1,0 +1,7 @@
+Tell me about yourself.
+Walk me through your resume.
+What is a RESTful API?
+Explain the difference between TCP and UDP.
+Describe a time you solved a difficult bug.
+How do you test your code?
+What is SOLID in OOP?

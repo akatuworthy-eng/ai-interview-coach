@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+httpx
+openai
+faiss-cpu
+sentence-transformers
+python-dotenv
