@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+    paths:
+      - "ai-interview-coach/**"
+      - ".github/workflows/ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "ai-interview-coach/**"
+      - ".github/workflows/ci.yml"
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-interview-coach/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ai-interview-coach/backend/requirements.txt
+      - name: Install backend dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run backend tests
+        run: python -m pytest -q tests
+
+  docker-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose configuration
+        run: docker compose -f ai-interview-coach/docker-compose.yml config --quiet
+      - name: Build application images
+        run: docker compose -f ai-interview-coach/docker-compose.yml build
